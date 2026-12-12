@@ -11,6 +11,9 @@ const userrouter=require('./routes/userroutes')
 
 const app=express();
 
+// Trust Render's reverse proxy so express-rate-limit reads client IP from X-Forwarded-For
+app.set('trust proxy',1)
+
 app.use(helmet())
 app.use(cors())
 app.use(limiter)
